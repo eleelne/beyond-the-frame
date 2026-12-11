@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beyond the Frame - The Evolution of Cinema</title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* General styling */
+
+        :root {
+            --background: #080808;
+            --panel: #10090B;
+            --accent: #B52B3D;
+            --dark-red: #800020;
+            --text: #E5DAD5;
+            --muted: #A69A9A;
+            --border: #352026;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        ::selection {
+            background-color: var(--dark-red);
+            color: white;
+        }
+
+        /* Navigation */
+
+        .navbar {
+            background-color: rgba(8, 8, 8, 0.98);
+            border-bottom: 1px solid var(--dark-red);
+            padding: 18px 0;
+        }
+
+        .navbar-brand {
+            color: var(--text) !important;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        .nav-link {
+            color: var(--muted) !important;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+        }
+
+        /* Hero section */
+
+        .hero {
+            min-height: 90vh;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    rgba(8, 0, 0, 0.30),
+                    rgba(8, 8, 8, 0.98)
+                ),
+                url('images/paris-texas.jpg');
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero-content {
+            max-width: 950px;
+        }
+
+        .eyebrow {
+            color: #D34B5C;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(55px, 9vw, 110px);
+            line-height: 1.05;
+            margin-bottom: 25px;
+            text-shadow: 0 5px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero h2 {
+            font-size: clamp(23px, 4vw, 36px);
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 25px auto;
+            color: #C9B9B9;
+            font-size: 15px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 30px;
+            border: 1px solid var(--accent);
+            background-color: rgba(128, 0, 32, 0.2);
+            color: var(--text);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background-color: var(--dark-red);
+            color: white;
+            border-color: var(--dark-red);
+        }
+
+        /* Main sections */
+
+        section {
+            padding: 95px 0;
+        }
+
+        .section-number {
+            color: var(--accent);
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 850px;
+            margin-bottom: 35px;
+        }
+
+        .accent-line {
+            width: 65px;
+            height: 2px;
+            background-color: var(--accent);
+            margin-bottom: 30px;
+        }
+
+        /* Introduction */
+
+        .intro {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .intro p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .intro .accent-line {
+            margin: 25px auto;
+        }
+
+        /* Research overview */
+
+        .stats-section {
+            padding: 45px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+
+            background: linear-gradient(
+                135deg,
+                #080808,
+                #190D10,
+                #080808
+            );
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            color: var(--accent);
+            line-height: 1.3;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        /* Scrollytelling */
+
+        .sticky-visual {
+            position: sticky;
+            top: 110px;
+        }
+
+        .sticky-visual img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+
+        .image-caption {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-top: 12px;
+        }
+
+        .step {
+            min-height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 35px 25px;
+            border-left: 2px solid var(--border);
+            opacity: 0.4;
+            transition: opacity 0.4s, border-color 0.4s;
+        }
+
+        .step.active {
+            opacity: 1;
+            border-left-color: var(--accent);
+        }
+
+        .step h3 {
+            color: var(--accent);
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .step h4 {
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .step p {
+            color: var(--muted);
+        }
+
+        /* Research and charts */
+
+        .research-section {
+            border-top: 1px solid var(--border);
+        }
+
+        .chart-box {
+            background-color: var(--panel);
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--dark-red);
+            margin: 35px 0;
+        }
+
+        .chart-label {
+            color: var(--accent);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .chart-caption {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        .analysis-text {
+            max-width: 900px;
+            color: var(--muted);
+        }
+
+        /* Cinematic divider */
+
+        .cinematic-divider {
+            min-height: 480px;
+
+            background:
+                linear-gradient(
+                    rgba(15, 0, 3, 0.35),
+                    rgba(0, 0, 0, 0.75)
+                ),
+                url('images/stalker.jpg');
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 25px;
+            border-top: 1px solid var(--dark-red);
+            border-bottom: 1px solid var(--dark-red);
+        }
+
+        .cinematic-divider h2 {
+            max-width: 850px;
+            font-size: clamp(32px, 5vw, 55px);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        /* Film gallery */
+
+        .gallery-title {
+            font-size: 30px;
+            margin: 55px 0 25px;
+        }
+
+        .film-card {
+            background: linear-gradient(
+                to bottom,
+                #10090B,
+                #190D10
+            );
+
+            border: 1px solid var(--border);
+            height: 100%;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .film-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .film-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .film-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .film-info {
+            padding: 22px;
+        }
+
+        .film-info h3 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .film-year {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .film-info p {
+            color: var(--muted);
+            font-size: 12px;
+            margin: 12px 0 0;
+        }
+
+        .genre-label {
+            color: var(--accent);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .runtime {
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-top: 12px;
+        }
+
+        /* Third visualization placeholder */
+
+        .chart-placeholder {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            border: 1px dashed var(--border);
+            background-color: #080808;
+            padding: 30px;
+        }
+
+        .chart-placeholder h3 {
+            font-size: 28px;
+        }
+
+        .chart-placeholder p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Data table */
+
+        .table-section {
+            margin-top: 55px;
+        }
+
+        .custom-table {
+            --bs-table-bg: #10090B;
+            --bs-table-color: #E5DAD5;
+            --bs-table-border-color: #352026;
+            --bs-table-hover-bg: #251015;
+            --bs-table-hover-color: #E5DAD5;
+
+            margin-top: 25px;
+        }
+
+        .custom-table th {
+            background-color: #190D10;
+            color: var(--accent);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 18px;
+        }
+
+        .custom-table td {
+            padding: 18px;
+            font-size: 13px;
+        }
+
+        /* Conclusion */
+
+        .conclusion {
+            background: linear-gradient(
+                135deg,
+                #10090B,
+                #190D10,
+                #080808
+            );
+
+            border-top: 1px solid var(--dark-red);
+        }
+
+        .conclusion-content {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .conclusion p {
+            color: var(--muted);
+        }
+
+        /* Methodology */
+
+        .methodology {
+            padding: 65px 0;
+        }
+
+        .methodology-box {
+            border-left: 2px solid var(--accent);
+            padding-left: 25px;
+        }
+
+        .methodology h3 {
+            font-size: 28px;
+        }
+
+        .methodology p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Footer */
+
+        footer {
+            background-color: #030303;
+            border-top: 1px solid var(--dark-red);
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-size: 27px;
+        }
+
+        footer p {
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        /* Responsive design */
+
+        @media (max-width: 768px) {
+
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .sticky-visual {
+                position: relative;
+                top: 0;
+                margin-bottom: 30px;
+            }
+
+            .sticky-visual img {
+                height: 300px;
+            }
+
+            .step {
+                min-height: auto;
+                padding: 30px 20px;
+                opacity: 1;
+            }
+
+            .chart-box {
+                padding: 15px;
+            }
+
+            .cinematic-divider {
+                background-attachment: scroll;
+                min-height: 350px;
+            }
+
+            .film-card img {
+                height: 230px;
+            }
+
+            .nav-link {
+                margin-left: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="#home">
+                Beyond the Frame
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#history">History</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#runtime">Runtime</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#genres">Genres</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ratings">Ratings</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#conclusion">Conclusion</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- Hero section -->
+
+    <header class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                A Data-Driven Exploration of Cinema
+            </div>
+
+            <h1>Beyond the Frame</h1>
+
+            <h2>The Evolution of Cinema: 1960–2025</h2>
+
+            <p>
+                Exploring how cinema has changed over the decades
+                through film duration, genre distribution and
+                audience ratings.
+            </p>
+
+            <a href="#introduction" class="hero-button">
+                Explore the Story
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- Introduction -->
+
+    <section id="introduction">
+
+        <div class="container">
+
+            <div class="intro">
+
+                <div class="section-number">
+                    Introduction
+                </div>
+
+                <h2 class="section-title">
+                    Cinema Through Time
+                </h2>
+
+                <div class="accent-line"></div>
+
+                <p>
+                    Cinema is more than a form of entertainment.
+                    It reflects the cultural, social and technological
+                    changes of the world around us. Throughout the
+                    decades, filmmaking techniques, storytelling
+                    traditions and audience preferences have
+                    continuously evolved.
+                </p>
+
+                <p>
+                    This project explores the evolution of cinema
+                    between 1960 and 2025 through three perspectives:
+                    changes in average film runtime, the distribution
+                    of film genres and the relationship between film
+                    duration and audience ratings.
+                </p>
+
+                <p>
+                    By combining data visualization with cinematic
+                    imagery, the project presents cinema not only
+                    as an artistic medium, but also as a subject
+                    that can be explored through data.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Research overview -->
+
+    <section class="stats-section">
+
+        <div class="container">
+
+            <div class="row">
+
+                <div class="col-md-4 stat-box">
+
+                    <div class="stat-number">1960-2025</div>
+
+                    <div class="stat-label">Research Period</div>
+
+                </div>
+
+                <div class="col-md-4 stat-box">
+
+                    <div class="stat-number">65</div>
+
+                    <div class="stat-label">Years of Evolution</div>
+
+                </div>
+
+                <div class="col-md-4 stat-box">
+
+                    <div class="stat-number">3</div>
+
+                    <div class="stat-label">Research Questions</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Cinema history and scrollytelling -->
+
+    <section id="history">
+
+        <div class="container">
+
+            <div class="section-number">
+                Historical Context
+            </div>
+
+            <h2 class="section-title">
+                The Changing Language of Cinema
+            </h2>
+
+            <div class="accent-line"></div>
+
+            <p class="section-description">
+                Each generation of filmmakers has introduced new
+                approaches to storytelling, visual expression and
+                the cinematic experience.
+            </p>
+
+            <div class="row g-5">
+
+                <!-- Changing image -->
+
+                <div class="col-lg-7">
+
+                    <div class="sticky-visual">
+
+                        <img id="scrollImage"
+                             src="images/clockwork.jpg"
+                             alt="A Clockwork Orange">
+
+                        <div class="image-caption" id="scrollCaption">
+                            A Clockwork Orange (1971) - Stanley Kubrick
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Scrolling text -->
+
+                <div class="col-lg-5">
+
+                    <div class="step active"
+                         data-image="images/clockwork.jpg"
+                         data-caption="A Clockwork Orange (1971) — Stanley Kubrick"
+                         data-alt="A Clockwork Orange">
+
+                        <h3>1960-1979</h3>
+
+                        <h4>Experimentation and Artistic Freedom</h4>
+
+                        <p>
+                            The 1960s and 1970s marked a period of
+                            artistic experimentation. Filmmakers
+                            challenged traditional storytelling
+                            conventions and explored complex social,
+                            psychological and political themes.
+                        </p>
+
+                        <p>
+                            Cinema became increasingly associated
+                            with individual artistic expression
+                            and unconventional visual styles.
+                        </p>
+
+                    </div>
+
+                    <div class="step"
+                         data-image="images/chungking.jpg"
+                         data-caption="Chungking Express (1994) — Wong Kar-wai"
+                         data-alt="Chungking Express">
+
+                        <h3>1980-1999</h3>
+
+                        <h4>Globalization and New Perspectives</h4>
+
+                        <p>
+                            During the 1980s and 1990s, cinema
+                            became increasingly global. Commercial
+                            blockbusters developed alongside
+                            independent and international filmmaking.
+                        </p>
+
+                        <p>
+                            Directors introduced distinctive visual
+                            identities and explored new ways of
+                            representing emotion, relationships
+                            and urban life.
+                        </p>
+
+                    </div>
+
+                    <div class="step"
+                         data-image="images/eternal.jpg"
+                         data-caption="Eternal Sunshine of the Spotless Mind (2004) — Michel Gondry"
+                         data-alt="Eternal Sunshine of the Spotless Mind">
+
+                        <h3>2000-2019</h3>
+
+                        <h4>The Digital Transformation</h4>
+
+                        <p>
+                            Digital filmmaking transformed the
+                            production and distribution of movies.
+                            New technologies expanded creative
+                            possibilities and allowed filmmakers
+                            to experiment with increasingly
+                            complex narratives.
+                        </p>
+
+                        <p>
+                            Independent cinema, large-scale
+                            productions and streaming platforms
+                            gradually reshaped the film industry.
+                        </p>
+
+                    </div>
+
+                    <div class="step"
+                         data-image="images/dune.jpg"
+                         data-caption="Dune: Part Two (2024) — Denis Villeneuve"
+                         data-alt="Dune Part Two">
+
+                        <h3>2020-2025</h3>
+
+                        <h4>The Contemporary Cinematic Experience</h4>
+
+                        <p>
+                            Contemporary cinema exists within
+                            a rapidly changing media environment.
+                            Streaming services, digital platforms
+                            and changing audience habits influence
+                            how films are produced and consumed.
+                        </p>
+
+                        <p>
+                            At the same time, ambitious theatrical
+                            productions demonstrate the continuing
+                            importance of immersive visual
+                            storytelling and large-screen experiences.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Research Question 1 -->
+
+    <section class="research-section" id="runtime">
+
+        <div class="container">
+
+            <div class="section-number">
+                Research Question 01
+            </div>
+
+            <h2 class="section-title">
+                How Has Film Runtime Changed Over Time?
+            </h2>
+
+            <div class="accent-line"></div>
+
+            <p class="section-description">
+                Film duration is an important element of cinematic
+                storytelling. The amount of time available to a
+                filmmaker influences narrative development,
+                character complexity and the overall experience
+                of the audience.
+            </p>
+
+            <p class="section-description">
+                This visualization explores changes in average
+                film runtime across different periods between
+                1960 and 2025.
+            </p>
+
+            <!-- First Flourish visualization -->
+
+            <div class="chart-box">
+
+                <div class="chart-label">
+                    Figure 01 - Average Film Runtime
+                </div>
+
+                <div class="flourish-embed flourish-chart"
+                     data-src="visualisation/31164965">
+
+                    <noscript>
+
+                        <img src="https://public.flourish.studio/visualisation/31164965/thumbnail"
+                             width="100%"
+                             alt="Average film runtime visualization">
+
+                    </noscript>
+
+                </div>
+
+                <p class="chart-caption">
+                    Average film duration in minutes across
+                    different historical periods.
+                </p>
+
+            </div>
+
+            <div class="analysis-text">
+
+                <p>
+                    Changes in film duration can be connected to
+                    developments in filmmaking technology,
+                    storytelling practices and the commercial
+                    expectations of the film industry.
+                </p>
+
+                <p>
+                    However, runtime alone cannot determine the
+                    artistic complexity or quality of a film.
+                    Both shorter and longer films can create
+                    meaningful cinematic experiences.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Cinematic image divider -->
+
+    <div class="cinematic-divider">
+
+        <h2>
+            Cinema is constantly changing, but its ability
+            to tell human stories remains.
+        </h2>
+
+    </div>
+
+    <!-- Research Question 2 -->
+
+    <section class="research-section" id="genres">
+
+        <div class="container">
+
+            <div class="section-number">
+                Research Question 02
+            </div>
+
+            <h2 class="section-title">
+                How Have Film Genres Evolved?
+            </h2>
+
+            <div class="accent-line"></div>
+
+            <p class="section-description">
+                Film genres reflect the interests, concerns
+                and cultural preferences of different generations.
+                Their popularity can change alongside social
+                developments, technological innovations and
+                shifts in audience expectations.
+            </p>
+
+            <p class="section-description">
+                This visualization examines the distribution
+                of five selected genres: Drama, Comedy,
+                Romance, Horror and Science Fiction.
+            </p>
+
+            <!-- Second Flourish visualization -->
+
+            <div class="chart-box">
+
+                <div class="chart-label">
+                    Figure 02 - Genre Distribution
+                </div>
+
+                <div class="flourish-embed flourish-chart"
+                     data-src="visualisation/31165215">
+
+                    <noscript>
+
+                        <img src="https://public.flourish.studio/visualisation/31165215/thumbnail"
+                             width="100%"
+                             alt="Film genre distribution visualization">
+
+                    </noscript>
+
+                </div>
+
+                <p class="chart-caption">
+                    Distribution of five selected film genres
+                    across different historical periods.
+                </p>
+
+            </div>
+
+            <div class="analysis-text">
+
+                <p>
+                    Genre distribution provides insight into
+                    the changing landscape of cinema.
+                    While certain genres remain recognizable
+                    throughout different decades, others
+                    develop new forms and approaches.
+                </p>
+
+                <p>
+                    The evolution of genres demonstrates
+                    how cinema adapts to cultural changes
+                    while continuing to explore universal
+                    human experiences.
+                </p>
+
+            </div>
+
+            <!-- Genre gallery -->
+
+            <h3 class="gallery-title">
+                Five Genres, Five Cinematic Worlds
+            </h3>
+
+            <div class="row g-4 justify-content-center">
+
+                <!-- Drama -->
+
+                <div class="col-lg col-md-4 col-sm-6">
+
+                    <div class="film-card">
+
+                        <img src="images/paris-texas.jpg"
+                             alt="Paris, Texas"
+                             loading="lazy">
+
+                        <div class="film-info">
+
+                            <div class="genre-label">Drama</div>
+
+                            <h3>Paris, Texas</h3>
+
+                            <span class="film-year">1984</span>
+
+                            <p>Wim Wenders</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Horror -->
+
+                <div class="col-lg col-md-4 col-sm-6">
+
+                    <div class="film-card">
+
+                        <img src="images/shining.jpg"
+                             alt="The Shining"
+                             loading="lazy">
+
+                        <div class="film-info">
+
+                            <div class="genre-label">Horror</div>
+
+                            <h3>The Shining</h3>
+
+                            <span class="film-year">1980</span>
+
+                            <p>Stanley Kubrick</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Science fiction -->
+
+                <div class="col-lg col-md-4 col-sm-6">
+
+                    <div class="film-card">
+
+                        <img src="images/space.jpg"
+                             alt="2001: A Space Odyssey"
+                             loading="lazy">
+
+                        <div class="film-info">
+
+                            <div class="genre-label">Sci-Fi</div>
+
+                            <h3>2001: A Space Odyssey</h3>
+
+                            <span class="film-year">1968</span>
+
+                            <p>Stanley Kubrick</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Comedy -->
+
+                <div class="col-lg col-md-4 col-sm-6">
+
+                    <div class="film-card">
+
+                        <img src="images/grand-budapest.jpg"
+                             alt="The Grand Budapest Hotel"
+                             loading="lazy">
+
+                        <div class="film-info">
+
+                            <div class="genre-label">Comedy</div>
+
+                            <h3>The Grand Budapest Hotel</h3>
+
+                            <span class="film-year">2014</span>
+
+                            <p>Wes Anderson</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Romance -->
+
+                <div class="col-lg col-md-4 col-sm-6">
+
+                    <div class="film-card">
+
+                        <img src="images/in-the-mood.jpg"
+                             alt="In the Mood for Love"
+                             loading="lazy">
+
+                        <div class="film-info">
+
+                            <div class="genre-label">Romance</div>
+
+                            <h3>In the Mood for Love</h3>
+
+                            <span class="film-year">2000</span>
+
+                            <p>Wong Kar-wai</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="chart-caption">
+                Selected films illustrate the visual and narrative
+                diversity of different genres. Individual films
+                may belong to more than one genre.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Research Question 3 -->
+
+    <section class="research-section" id="ratings">
+
+        <div class="container">
+
+            <div class="section-number">
+                Research Question 03
+            </div>
+
+            <h2 class="section-title">
+                Does a Longer Film Mean a Better Film?
+            </h2>
+
+            <div class="accent-line"></div>
+
+            <p class="section-description">
+                Film duration often influences audience
+                expectations. While some viewers prefer shorter
+                films because they require less time and attention,
+                others appreciate longer films for their narrative
+                depth, atmosphere and character development.
+            </p>
+
+            <p class="section-description">
+                But does the length of a film actually influence
+                how audiences evaluate it? This research question
+                explores the relationship between film runtime
+                and audience ratings.
+            </p>
+
+            <!-- Third Flourish visualization -->
+
+            <div class="chart-box">
+
+                <div class="chart-label">
+                    Figure 03 - Runtime vs. Audience Rating
+                </div>
+
+                <!-- Replace this placeholder with the third
+                     Flourish embed when it is ready. -->
+
+                <div class="flourish-embed flourish-scatter" data-src="visualisation/31193378"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31193378/thumbnail" width="100%" alt="scatter visualization" /></noscript></div>
+
+                <p class="chart-caption">
+                    The planned visualization compares individual
+                    film runtimes with their audience ratings.
+                </p>
+
+            </div>
+
+            <div class="analysis-text">
+
+                <p>
+                    Interestingly, some of the most iconic and
+                    critically acclaimed films in cinema history
+                    are also remarkably long.
+                </p>
+
+                <p>
+                    From The Godfather Part II (1974) and
+                    Schindler's List (1993) to Oppenheimer (2023)
+                    and Marty Supreme (2025), extended runtimes
+                    have not prevented films from achieving
+                    recognition.
+                </p>
+
+                <p>
+                    These examples demonstrate that longer films
+                    can still attract audiences and create
+                    memorable cinematic experiences.
+                    However, they do not prove that longer
+                    films necessarily receive higher ratings.
+                </p>
+
+                <p>
+                    Film quality depends on many factors,
+                    including storytelling, direction, acting,
+                    cinematography and individual audience
+                    preferences.
+                </p>
+
+            </div>
+
+            <!-- Long film examples -->
+
+            <h3 class="gallery-title">
+                When Every Minute Matters
+            </h3>
+
+            <div class="row g-4">
+
+                <!-- The Godfather Part II -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="film-card">
+
+                        <img src="images/godfather.jpg"
+                             alt="The Godfather Part II"
+                             loading="lazy">
+
+                        <div class="film-info">
+
+                            <h3>The Godfather Part II</h3>
+
+                            <span class="film-year">1974</span>
+
+                            <div class="runtime">202 min</div>
+
+                            <p>Francis Ford Coppola</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Schindler's List -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="film-card">
+
+                        <img src="images/schindler.jpg"
+                             alt="Schindler's List"
+                             loading="lazy">
+
+                        <div class="film-info">
+
+                            <h3>Schindler's List</h3>
+
+                            <span class="film-year">1993</span>
+
+                            <div class="runtime">195 min</div>
+
+                            <p>Steven Spielberg</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Oppenheimer -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="film-card">
+
+                        <img src="images/oppenheimer.jpg"
+                             alt="Oppenheimer"
+                             loading="lazy">
+
+                        <div class="film-info">
+
+                            <h3>Oppenheimer</h3>
+
+                            <span class="film-year">2023</span>
+
+                            <div class="runtime">180 min</div>
+
+                            <p>Christopher Nolan</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Marty Supreme -->
+
+                <div class="col-lg-3 col-md-6">
+
+                    <div class="film-card">
+
+                        <img src="images/marty-supreme.jpg"
+                             alt="Marty Supreme"
+                             loading="lazy">
+
+                        <div class="film-info">
+
+                            <h3>Marty Supreme</h3>
+
+                            <span class="film-year">2025</span>
+
+                            <div class="runtime">Approx. 150 min</div>
+
+                            <p>Josh Safdie</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Bootstrap data table -->
+
+            <div class="table-section">
+
+                <h3 class="gallery-title">
+                    Comparing Film Durations
+                </h3>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover custom-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Film</th>
+
+                                <th>Year</th>
+
+                                <th>Director</th>
+
+                                <th>Runtime</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>The Godfather Part II</td>
+
+                                <td>1974</td>
+
+                                <td>Francis Ford Coppola</td>
+
+                                <td>202 min</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Schindler's List</td>
+
+                                <td>1993</td>
+
+                                <td>Steven Spielberg</td>
+
+                                <td>195 min</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Oppenheimer</td>
+
+                                <td>2023</td>
+
+                                <td>Christopher Nolan</td>
+
+                                <td>180 min</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Marty Supreme</td>
+
+                                <td>2025</td>
+
+                                <td>Josh Safdie</td>
+
+                                <td>Approx. 150 min</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="chart-caption">
+                    Selected examples of lengthy films released
+                    during the research period. These examples
+                    are illustrative rather than representative
+                    of the complete dataset.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Conclusion -->
+
+    <section class="conclusion" id="conclusion">
+
+        <div class="container">
+
+            <div class="conclusion-content">
+
+                <div class="section-number">
+                    Conclusion
+                </div>
+
+                <h2 class="section-title">
+                    Beyond the Numbers
+                </h2>
+
+                <div class="accent-line"></div>
+
+                <p>
+                    The evolution of cinema between 1960 and
+                    2025 reflects decades of artistic,
+                    technological and cultural transformation.
+                    Film duration, genre distribution and
+                    audience preferences offer different
+                    perspectives on these developments.
+                </p>
+
+                <p>
+                    Data visualization allows us to explore
+                    cinema from a perspective that goes beyond
+                    individual films. It helps reveal patterns,
+                    encourage comparisons and raise questions
+                    about the changing nature of filmmaking.
+                </p>
+
+                <p>
+                    Nevertheless, cinema cannot be understood
+                    entirely through numbers. The emotional
+                    impact of a film, its artistic value and
+                    its cultural significance extend beyond
+                    statistical measurements.
+                </p>
+
+                <p>
+                    Ultimately, cinema remains a combination
+                    of art, technology and human experience.
+                    Data helps us understand its evolution,
+                    while films themselves remind us why
+                    that evolution matters.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Research methodology and sources -->
+
+    <section class="methodology">
+
+        <div class="container">
+
+            <div class="methodology-box">
+
+                <h3>Research Methodology</h3>
+
+                <p>
+                    Research period: 1960-2025.
+                </p>
+
+                <p>
+                    Research variables: film release year,
+                    runtime, genre and audience rating.
+                </p>
+
+                <p>
+                    Visualization platform: Flourish.
+                </p>
+
+                <p>
+                    Website development: HTML, CSS,
+                    Bootstrap, JavaScript and jQuery.
+                </p>
+
+                <!-- Add the verified dataset title,
+                     publication year and original source here. -->
+
+                <p>
+                    Dataset source and publication date:
+                    pending verification.
+                </p>
+
+                <!-- Add original film still sources here. -->
+
+                <p>
+                    Film stills are used for educational
+                    and illustrative purposes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>Beyond the Frame</h3>
+
+        <p>The Evolution of Cinema: 1960-2025</p>
+
+        <p>Data Visualization &amp; Digital Storytelling Project</p>
+
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Flourish embed script -->
+
+    <script src="https://public.flourish.studio/resources/embed.js"></script>
+
+    <!-- Scrollytelling JavaScript -->
+
+    <script>
+
+        $(document).ready(function () {
+
+            let currentImage = "images/clockwork.jpg";
+
+            function updateScrollytelling() {
+
+                let windowCenter =
+                    $(window).scrollTop() +
+                    $(window).height() / 2;
+
+                let closestStep = null;
+
+                let smallestDistance = Infinity;
+
+                $(".step").each(function () {
+
+                    let stepCenter =
+                        $(this).offset().top +
+                        $(this).outerHeight() / 2;
+
+                    let distance =
+                        Math.abs(windowCenter - stepCenter);
+
+                    if (distance < smallestDistance) {
+
+                        smallestDistance = distance;
+
+                        closestStep = $(this);
+
+                    }
+
+                });
+
+                if (closestStep) {
+
+                    $(".step").removeClass("active");
+
+                    closestStep.addClass("active");
+
+                    let newImage =
+                        closestStep.attr("data-image");
+
+                    let newCaption =
+                        closestStep.attr("data-caption");
+
+                    let newAlt =
+                        closestStep.attr("data-alt");
+
+                    if (newImage !== currentImage) {
+
+                        currentImage = newImage;
+
+                        $("#scrollImage")
+                            .stop(true, true)
+                            .fadeTo(150, 0, function () {
+
+                                $(this).attr("src", newImage);
+
+                                $(this).attr("alt", newAlt);
+
+                                $("#scrollCaption").text(newCaption);
+
+                                $(this).fadeTo(250, 1);
+
+                            });
+
+                    }
+
+                }
+
+            }
+
+            $(window).on(
+                "scroll resize",
+                updateScrollytelling
+            );
+
+            updateScrollytelling();
+
+            // Close the mobile navigation after clicking a link.
+
+            $(".nav-link").on("click", function () {
+
+                if ($(".navbar-collapse").hasClass("show")) {
+
+                    $(".navbar-toggler").trigger("click");
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
